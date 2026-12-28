@@ -1,7 +1,7 @@
 {
   "name": "cifra-video",
   "version": "1.0.1",
-  "description": "Vídeos verticais de violão a partir do nome da música: cifra com letra sincronizada e solos com tablatura, dedos e técnica. Instala o próprio Node, Python e ffmpeg quando faltam.",
+  "description": "Guitar Lesson Studio: create vertical guitar lesson videos from a song and section, with synchronized chord diagrams, lyrics, or solo tablature. Provisions missing local rendering dependencies.",
   "author": { "name": "João Gabriel Lima" },
   "keywords": ["violao", "cifra", "tablatura", "video", "remotion"]
 }

@@ -1,6 +1,6 @@
 # Output gallery
 
-The four samples below were produced by Cifra Video and provided by its author. Each still is extracted from the supplied output; each GIF is a four-second visual excerpt at reduced resolution. The original audio is not present, and lyric text is masked in the chord previews. No complete source videos are distributed.
+The four samples below were produced by Guitar Lesson Studio and provided by its author. Each still is extracted from the supplied output; each GIF is a four-second visual excerpt at reduced resolution. The original audio is not present, and lyric text is masked in the chord previews. No complete source videos are distributed.
 
 | Example | Format | Still (click for silent animation) |
 |---|---|---|

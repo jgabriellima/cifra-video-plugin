@@ -1,4 +1,4 @@
-![Cifra Video — Animated guitar lessons from audio to vertical video](docs/assets/banner.png)
+![Guitar Lesson Studio — Animated guitar lessons from audio to vertical video](docs/assets/banner.png)
 
 <p align="center">
   <a href="#install">Install</a> ·
@@ -7,7 +7,7 @@
   <a href="docs/configuration.md">Configuration</a>
 </p>
 
-**Cifra Video** is a Claude Code plugin and local rendering engine for creating vertical guitar tutorials. Tell Claude the song, artist and section you want to teach. The plugin turns the request into an animated 1080 × 1920 guitar lesson video using authorized musical material.
+**Guitar Lesson Studio** is a Claude Code plugin and local rendering engine for creating vertical guitar tutorials. Tell Claude the song, artist and section you want to teach. The plugin turns the request into an animated 1080 × 1920 guitar lesson video using authorized musical material.
 
 You do not need to prepare a chord chart or tablature before making a request. Claude coordinates source selection, audio analysis, musical alignment, preview and rendering on your machine. If a suitable authorized source is unavailable or more musical information is needed, provide your own recording or chart.
 
@@ -32,6 +32,8 @@ Run these two commands from your terminal:
 claude plugin marketplace add jgabriellima/cifra-video-plugin
 claude plugin install cifra-video@jambu-musica
 ```
+
+The plugin package remains `cifra-video@jambu-musica` for compatibility with existing installations.
 
 Restart Claude Code, then ask:
 

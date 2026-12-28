@@ -1,5 +1,7 @@
 # Installation and operations
 
+Guitar Lesson Studio retains the existing `cifra-video@jambu-musica` plugin identifier and local workspace paths for compatibility.
+
 ## Requirements
 
 - Claude Code, for the plugin workflow; an authenticated Claude Code account is needed.
