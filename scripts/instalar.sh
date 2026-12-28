@@ -99,9 +99,6 @@ if [ "$(uname -s)" = Linux ]; then
   fi
 fi
 
-passo "modelo de transcrição (cerca de 460 MB, só na primeira vez)"
-.venv/bin/python -c 'from faster_whisper import WhisperModel; WhisperModel("small", compute_type="int8")' 2>/dev/null || morre "não consegui baixar o modelo Whisper"
-
 passo "teste de ponta a ponta"
 ./cv testar
 ./cv song "Exemplo" --source violao --slug exemplo --refresh --no-render

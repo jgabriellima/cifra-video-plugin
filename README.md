@@ -46,13 +46,15 @@ Abra o Claude Code e peça:
 
 > Instale o cifra-video
 
-Ele cria a pasta `~/cifra-video` e baixa para dentro dela o que faltar no seu computador. São cerca de 2 GB, então pode demorar conforme a internet. Não pede senha de administrador. No fim, ele roda um teste e mostra uma imagem de exemplo.
+Ele cria a pasta `~/cifra-video` e baixa para dentro dela o que faltar no seu computador. São cerca de 480 MB de download (menos, se você já tiver Node e ffmpeg) e 2 GB de espaço depois de instalado. Não pede senha de administrador. No fim, ele roda um teste e mostra uma imagem de exemplo.
 
 Quer outra pasta? Diga no pedido: *"Instale o cifra-video em ~/Videos/violao"*.
 
 ### 4. Faça o primeiro vídeo
 
 > Faça um vídeo do refrão de Demons, do Imagine Dragons
+
+No primeiro vídeo com letra, ele baixa também o modelo que transcreve a voz (cerca de 490 MB, uma vez só). Vídeos de solo não precisam dele.
 
 O Claude avisa o trecho, os acordes e o capotraste que usou. O vídeo fica em `~/cifra-video/out/`. A geração leva cerca de 2 minutos para cada 30 segundos de vídeo.
 
