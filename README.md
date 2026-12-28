@@ -1,6 +1,4 @@
-<p align="center">
-  <img src="docs/assets/banner.svg" alt="Cifra Video — Animated guitar lessons from audio to vertical video" width="100%">
-</p>
+![Cifra Video — Animated guitar lessons from audio to vertical video](docs/assets/banner.png)
 
 <p align="center">
   <a href="#install">Install</a> ·
