@@ -9,9 +9,9 @@
   <a href="docs/configuration.md">Configuration</a>
 </p>
 
-**Cifra Video** is a Claude Code plugin and local rendering engine for creating vertical guitar tutorials. Turn an audio recording and musical instructions into an animated, 1080 × 1920 MP4 for music lessons, practice material or short-form content.
+**Cifra Video** is a Claude Code plugin and local rendering engine for creating vertical guitar tutorials. Tell Claude the song, artist and section you want to teach. The plugin turns the request into an animated 1080 × 1920 guitar lesson video using authorized musical material.
 
-Instead of manually editing every chord change, fretboard position and caption, describe the lesson to Claude. The plugin coordinates audio analysis, musical alignment, preview and rendering on your machine.
+You do not need to prepare a chord chart or tablature before making a request. Claude coordinates source selection, audio analysis, musical alignment, preview and rendering on your machine. If a suitable authorized source is unavailable or more musical information is needed, provide your own recording or chart.
 
 ## See it in action
 
@@ -45,16 +45,23 @@ The setup provisions the local engine, runs checks and generates an example prev
 
 ## Create a lesson
 
-Open Claude Code and describe what you want. Start with a recording or tablature you own or have permission to use.
+Open Claude Code and tell it the song, artist and section. That is the normal entry point — no CLI commands or upfront chart preparation are required to start.
+
+> Create a guitar lesson video for the chorus of [song title] by [artist].
+
+Other examples of requests:
 
 | Request | Output |
 |---|---|
-| “Create a guitar chord lesson from my local recording, from 0:15 to 0:45.” | Synchronized chord labels, diagrams and animated fretboard |
-| “Use my chord chart and align it with this audio.” | A lesson based on your supplied chord information |
-| “Turn my solo transcription into a tablature video, at normal and half speed.” | Scrolling tab, finger positions and technique cues |
-| “Change the accent color and remove the call to action.” | A customized lesson template |
+| “Create a video of the chorus of [song] by [artist].” | Chord diagrams, animated fretboard and synchronized lesson |
+| “Use the section from 1:05 to 1:32.” | A lesson limited to the chosen time range |
+| “Create a video for the intro solo of [song] by [artist].” | Scrolling tablature and fingering cues, with normal and slow playback |
+| “Make the solo half speed.” | A slower practice video |
+| “Use capo on the third fret.” | An arrangement with the requested capo setting |
 
-The included skills and CLI use Portuguese terminology; Portuguese requests are supported. English requests can also describe the same workflows.
+The plugin coordinates the necessary analysis and rendering using authorized source material. If you already have a recording, chord chart or tablature, you can provide it instead. Musical details may need clarification or review.
+
+Portuguese requests work naturally too: “Faça um vídeo do refrão de [música], de [artista].”
 
 By default, videos are saved in `~/cifra-video/out/`. Review the musical content before publishing.
 
@@ -66,7 +73,7 @@ By default, videos are saved in `~/cifra-video/out/`. Review the musical content
 | Chord diagrams and animated fretboard | String, fret and finger indicators |
 | Capo and suggested strumming pattern | Slides, bends, releases, hammer-ons and pull-offs |
 | Audio-aligned lyric blocks | Normal and reduced playback speeds |
-| User-supplied chord charts or basic automatic chord estimates | User-supplied note data with audio-assisted verification |
+| Audio-assisted chord alignment and optional supplied charts | Structured note data with audio-assisted verification |
 
 Both modes share a configurable visual template (colors, logo, background and optional call to action). Rendering is local through Remotion, with 1080 × 1920 output at 30 FPS.
 
@@ -74,9 +81,9 @@ Both modes share a configurable visual template (colors, logo, background and op
 
 ```mermaid
 flowchart LR
-    A[Claude Code request] --> B[Plugin skills]
-    L[Local audio and musical inputs] --> C[Python analysis]
-    B --> C
+    A[Song + artist + section] --> B[Plugin skills]
+    B --> L[Authorized source and musical inputs]
+    L --> C[Python analysis]
     C --> D[Editable lesson data]
     D --> E[Musical checks and preview]
     E -->|Adjust| D
