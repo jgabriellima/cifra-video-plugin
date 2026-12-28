@@ -1,4 +1,4 @@
-![Guitar Lesson Studio — Animated guitar lessons from audio to vertical video](docs/assets/banner.png)
+![Guitar Lesson Studio — Animated guitar lessons from audio to vertical video](https://raw.githubusercontent.com/jgabriellima/cifra-video-plugin/main/docs/assets/guitar-lesson-studio-cover.jpg)
 
 <p align="center">
   <a href="#install">Install</a> ·
