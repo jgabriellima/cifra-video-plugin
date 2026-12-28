@@ -1,0 +1,7 @@
+{
+  "name": "cifra-video",
+  "version": "1.0.0",
+  "description": "Vídeos verticais de violão a partir do nome da música: cifra com letra sincronizada e solos com tablatura, dedos e técnica. Instala o próprio Node, Python e ffmpeg quando faltam.",
+  "author": { "name": "João Gabriel Lima" },
+  "keywords": ["violao", "cifra", "tablatura", "video", "remotion"]
+}

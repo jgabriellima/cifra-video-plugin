@@ -1,0 +1,10 @@
+node_modules
+.venv
+out
+.DS_Store
+.env
+acervo/*
+!acervo/.gitkeep
+__pycache__
+.tools
+trabalho
