@@ -1,0 +1,8 @@
+{
+  "name": "jambu-musica",
+  "owner": { "name": "João Gabriel Lima" },
+  "description": "Ferramentas de vídeo para aulas de violão",
+  "plugins": [
+    { "name": "cifra-video", "source": "./", "description": "Vídeos verticais de violão: cifra com letra e solos com tablatura" }
+  ]
+}

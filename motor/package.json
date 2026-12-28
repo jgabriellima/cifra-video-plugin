@@ -1,0 +1,31 @@
+{
+  "name": "cifra-video",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "studio": "remotion studio",
+    "typecheck": "tsc --noEmit",
+    "new": "node pipeline/new.mjs",
+    "render": "node pipeline/render.mjs",
+    "song": ".venv/bin/python pipeline/make.py",
+    "test": ".venv/bin/python -m unittest discover -s pipeline/tests"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.551",
+    "@remotion/fonts": "^4.0.551",
+    "@remotion/layout-utils": "^4.0.551",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "remotion": "^4.0.551",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@fontsource/bebas-neue": "^6.0.0",
+    "@fontsource/montserrat": "^6.0.1",
+    "@fontsource/oswald": "^6.0.1",
+    "@fontsource/permanent-marker": "^6.0.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "typescript": "^7.1.2"
+  }
+}

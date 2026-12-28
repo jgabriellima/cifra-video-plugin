@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Comando único do projeto: usa o Node, o Python e o ffmpeg locais quando existirem.
+set -euo pipefail
+cd "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+export PATH="$PWD/.tools/bin:$PWD/.venv/bin:$PATH"
+cmd="${1:-ajuda}"; shift || true
+case "$cmd" in
+  song) exec python pipeline/make.py "$@" ;;
+  medir) exec python pipeline/medir.py "$@" ;;
+  solo) exec python pipeline/solo.py "$@" ;;
+  quadros) mkdir -p out; exec node pipeline/quadros.mjs "$@" ;;
+  render) exec node pipeline/render.mjs "$@" ;;
+  studio) exec npx remotion studio "$@" ;;
+  fontes) exec python pipeline/make.py --list-sources ;;
+  atualizar) # o YouTube muda sempre: yt-dlp velho dá erro 403
+    if command -v uv >/dev/null; then uv pip install -q --python .venv/bin/python -U "yt-dlp[default]"; else python -m pip install -q -U "yt-dlp[default]"; fi
+    python -m yt_dlp --version ;;
+  testar) python -m unittest discover -s pipeline/tests && npx tsc --noEmit && echo "tudo certo" ;;
+  *) cat <<'T'
+cv song "Título" --artist "Artista" --section 1:05-1:32 ...   música -> cifra em vídeo
+cv medir baixar|mapa|grade|alinhar|conferir|solo ...          medições na gravação (cv medir -h)
+cv solo --audio ARQ --solo solos/x.json --slug x-solo          solo com tablatura
+cv quadros SLUG 2 8 14                                         imagem com esses instantes
+cv render SLUG                                                 gera out/SLUG.mp4
+cv fontes | studio | atualizar | testar
+T
+  ;;
+esac

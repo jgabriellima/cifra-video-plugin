@@ -1,0 +1,25 @@
+{
+  "ordem": [
+    "acervo",
+    "youtube",
+    "jamendo",
+    "openverse",
+    "violao"
+  ],
+  "config": {
+    "acervo": {
+      "pastas": [
+        "acervo"
+      ]
+    },
+    "youtube": {
+      "canal": "*"
+    },
+    "jamendo": {},
+    "openverse": {},
+    "violao": {
+      "pasta": "cifras"
+    }
+  },
+  "externos": {}
+}
