@@ -1,138 +1,113 @@
-# cifra-video
+<p align="center">
+  <img src="docs/assets/banner.svg" alt="Cifra Video — Animated guitar lessons from audio to vertical video" width="100%">
+</p>
 
-Plugin do [Claude Code](https://code.claude.com/docs) que cria vídeos verticais (1080×1920) de aula de violão. Você pede em português; o Claude busca o áudio, mede a gravação, monta a cifra ou a tablatura e gera o MP4.
+<p align="center">
+  <a href="#install">Install</a> ·
+  <a href="#see-it-in-action">Examples</a> ·
+  <a href="#how-it-works">How it works</a> ·
+  <a href="docs/configuration.md">Configuration</a>
+</p>
 
-![Cifra, à esquerda, e solo com tablatura, à direita](docs/exemplo.jpg)
+**Cifra Video** is a Claude Code plugin and local rendering engine for creating vertical guitar tutorials. Tell Claude the song, artist and section you want to teach. The plugin turns the request into an animated 1080 × 1920 guitar lesson video using authorized musical material.
 
-| | O que mostra |
-|---|---|
-| **Cifra** | acorde atual e próximo, levada, diagrama, braço animado e letra sincronizada |
-| **Solo** | tablatura rolando, dedos no braço, bends e slides animados e como tocar cada nota, em velocidade normal e lenta |
+You do not need to prepare a chord chart or tablature before making a request. Claude coordinates source selection, audio analysis, musical alignment, preview and rendering on your machine. If a suitable authorized source is unavailable or more musical information is needed, provide your own recording or chart.
 
-## Passo a passo
+## See it in action
 
-### 1. Tenha o Claude Code
+These are real outputs from the plugin, not mockups. Every animation below is a four-second silent excerpt from a supplied video.
 
-Se ainda não tem, instale e entre na sua conta:
+| Chord lesson | Chord lesson | Chord lesson | Solo & tablature |
+|:--:|:--:|:--:|:--:|
+| <img src="docs/examples/demons.gif" width="200" alt="Demons chord lesson preview"> | <img src="docs/examples/sirens.gif" width="200" alt="Sirens chord lesson preview"> | <img src="docs/examples/zombie.gif" width="200" alt="Zombie chord lesson preview"> | <img src="docs/examples/wish-you-were-here-solo.gif" width="200" alt="Wish You Were Here solo preview"> |
+| **Demons**<br>Imagine Dragons | **Sirens**<br>Pearl Jam | **Zombie**<br>The Cranberries | **Wish You Were Here**<br>Pink Floyd |
 
-```bash
-curl -fsSL https://claude.ai/install.sh | bash
-claude
-```
+[View stills and example details](docs/examples/README.md). No original audio or complete recordings are included in these previews; lyric text is omitted from the chord excerpts.
 
-Você precisa de macOS ou Linux (no Windows, use o WSL), 4 GB livres e internet. **Não** precisa ter Node, Python nem ffmpeg.
+## Install
 
-### 2. Instale o plugin
+Requires [Claude Code](https://code.claude.com/docs), macOS or Linux (Windows via WSL), internet access, and at least 4 GB of free disk space. Node.js, Python and FFmpeg do not need to be preinstalled.
 
-No terminal:
+Run these two commands from your terminal:
 
 ```bash
 claude plugin marketplace add jgabriellima/cifra-video-plugin
 claude plugin install cifra-video@jambu-musica
 ```
 
-Se preferir, faça dentro do Claude Code:
+Restart Claude Code, then ask:
 
-```
-/plugin marketplace add jgabriellima/cifra-video-plugin
-/plugin install cifra-video@jambu-musica
-```
+> Install cifra-video.
 
-Feche e abra o Claude Code para carregar o plugin.
+The setup provisions the local engine, runs checks and generates an example preview. The initial installer estimates around 480 MB of downloads and 2 GB on disk; the first lesson with lyrics may download an additional ~490 MB voice model. On Linux, system browser libraries may require administrator installation.
 
-### 3. Prepare o ambiente (só na primeira vez)
+[Installation details, updates, removal and standalone CLI](docs/installation.md).
 
-Abra o Claude Code e peça:
+## Create a lesson
 
-> Instale o cifra-video
+Open Claude Code and tell it the song, artist and section. That is the normal entry point — no CLI commands or upfront chart preparation are required to start.
 
-Ele cria a pasta `~/cifra-video` e baixa para dentro dela o que faltar no seu computador. São cerca de 480 MB de download (menos, se você já tiver Node e ffmpeg) e 2 GB de espaço depois de instalado. Não pede senha de administrador. No fim, ele roda um teste e mostra uma imagem de exemplo.
+> Create a guitar lesson video for the chorus of [song title] by [artist].
 
-Quer outra pasta? Diga no pedido: *"Instale o cifra-video em ~/Videos/violao"*.
+Other examples of requests:
 
-### 4. Faça o primeiro vídeo
-
-> Faça um vídeo do refrão de Demons, do Imagine Dragons
-
-No primeiro vídeo com letra, ele baixa também o modelo que transcreve a voz (cerca de 490 MB, uma vez só). Vídeos de solo não precisam dele.
-
-O Claude avisa o trecho, os acordes e o capotraste que usou. O vídeo fica em `~/cifra-video/out/`. A geração leva cerca de 2 minutos para cada 30 segundos de vídeo.
-
-### 5. Confira antes de publicar
-
-O Claude mede o áudio, mas **não ouve o resultado**. Assista e confira a letra, a levada (é sugestão, nunca é detectada) e, nos solos, a digitação dos dedos. Para corrigir, é só pedir: *"no segundo verso a letra é..."*.
-
-## O que você pode pedir
-
-- "Faça o vídeo de Sirens, do Pearl Jam, com o refrão inteiro"
-- "Use só de 1:05 a 1:32"
-- "Refaça com capotraste na 3ª casa"
-- "A levada certa é baixo, baixo, cima, cima, baixo, cima"
-- "Faça o solo de introdução de Wish You Were Here com tablatura"
-- "Faça só a versão lenta do solo"
-- "Tenho o MP3 aqui, use este arquivo"
-
-## Deixe com a sua cara
-
-Peça ao Claude ou edite em `~/cifra-video`:
-
-| Arquivo | Para quê |
+| Request | Output |
 |---|---|
-| `brand.json` | logo em duas linhas, cores, imagem de fundo e chamada de venda |
-| `providers.json` | ordem das fontes de áudio e canal do YouTube |
-| `acervo/` | suas gravações, com nome `Artista - Título.mp3` |
+| “Create a video of the chorus of [song] by [artist].” | Chord diagrams, animated fretboard and synchronized lesson |
+| “Use the section from 1:05 to 1:32.” | A lesson limited to the chosen time range |
+| “Create a video for the intro solo of [song] by [artist].” | Scrolling tablature and fingering cues, with normal and slow playback |
+| “Make the solo half speed.” | A slower practice video |
+| “Use capo on the third fret.” | An arrangement with the requested capo setting |
 
-### De onde vem o áudio
+The plugin coordinates the necessary analysis and rendering using authorized source material. If you already have a recording, chord chart or tablature, you can provide it instead. Musical details may need clarification or review.
 
-| Fonte | O que é |
+Portuguese requests work naturally too: “Faça um vídeo do refrão de [música], de [artista].”
+
+By default, videos are saved in `~/cifra-video/out/`. Review the musical content before publishing.
+
+## What it supports
+
+| Chord lessons | Solo lessons |
 |---|---|
-| `acervo` | seus próprios arquivos |
-| `youtube` | `"canal": "*"` busca em qualquer canal (padrão); `"canal": "@seucanal"` só no seu |
-| `jamendo` | música independente em Creative Commons (precisa de `JAMENDO_CLIENT_ID` no `.env`) |
-| `openverse` | gravações abertas do Wikimedia Commons e do Freesound |
-| `violao` | violão sintetizado a partir dos acordes, sem voz |
+| Current and upcoming chords | Scrolling tablature |
+| Chord diagrams and animated fretboard | String, fret and finger indicators |
+| Capo and suggested strumming pattern | Slides, bends, releases, hammer-ons and pull-offs |
+| Audio-aligned lyric blocks | Normal and reduced playback speeds |
+| Audio-assisted chord alignment and optional supplied charts | Structured note data with audio-assisted verification |
 
-## Problemas comuns
+Both modes share a configurable visual template (colors, logo, background and optional call to action). Rendering is local through Remotion, with 1080 × 1920 output at 30 FPS.
 
-| Sintoma | Solução |
+## How it works
+
+```mermaid
+flowchart LR
+    A[Song + artist + section] --> B[Plugin skills]
+    B --> L[Authorized source and musical inputs]
+    L --> C[Python analysis]
+    C --> D[Editable lesson data]
+    D --> E[Musical checks and preview]
+    E -->|Adjust| D
+    E -->|Render| F[Remotion MP4]
+```
+
+The Claude Code skills orchestrate the engine rather than generating video frames directly. Python measures audio and builds a timeline; React and Remotion render that timeline into a video. The same engine can run independently of Claude Code.
+
+**Accuracy and scope:** automatic chord recognition is limited to major/minor triads, and automatic section detection is heuristic. The measured workflow is preferred for difficult recordings. Strumming is supplied or suggested, not detected; solo note data and fingerings require review, and the current solo visualization covers frets 0–5. Audio checks and still previews are not a substitute for listening to the final video.
+
+## Documentation
+
+| Guide | Contents |
 |---|---|
-| Erro 403 do YouTube | peça "atualize o yt-dlp" ou rode `./cv atualizar` na pasta do projeto |
-| A instalação parou no meio | peça para instalar de novo; ela continua de onde parou |
-| Linux: faltam bibliotecas do navegador | rode o comando `sudo apt-get install ...` que o instalador mostrar |
-| O Claude não reconhece o plugin | feche e abra o Claude Code; confira com `claude plugin list` |
-| Acordes ou letra fora do tempo | diga em que segundo está errado; ele mede de novo aquele ponto |
-| Solo não cabe | por enquanto o braço vai até a 5ª casa |
+| [Installation](docs/installation.md) | Requirements, setup, updates, removal and troubleshooting |
+| [Configuration](docs/configuration.md) | Branding, local assets, source configuration and rights |
+| [Architecture](docs/architecture.md) | Skills, audio analysis, timeline and rendering |
+| [Engine reference](motor/README.md) | CLI commands, local workflows and data formats |
+| [Examples](docs/examples/README.md) | Demo provenance and preview gallery |
 
-## Atualizar e remover
+## Rights and licensing
 
-```bash
-claude plugin marketplace update jambu-musica
-claude plugin update cifra-video@jambu-musica
-```
+Use audio, lyrics, chord charts and tablature that you are authorized to use. Source metadata and credit records are not independent rights clearance. No complete third-party recordings are bundled with the demonstration gallery.
 
-Depois peça "atualize o cifra-video". Suas músicas e configurações são mantidas.
+The repository does not currently include a project-wide software license. Included fonts carry their own license notices in `motor/public/fonts/`; [Remotion has separate licensing terms](https://remotion.dev/license).
 
-Para remover, rode `claude plugin uninstall cifra-video@jambu-musica` e, se quiser, apague a pasta `~/cifra-video` (seus vídeos estão nela).
-
-## Usar sem o Claude
-
-```bash
-git clone https://github.com/jgabriellima/cifra-video-plugin
-bash cifra-video-plugin/scripts/instalar.sh
-cd ~/cifra-video && ./cv ajuda
-```
-
-## Como está organizado
-
-```
-.claude-plugin/   manifesto do plugin e do marketplace
-skills/           o que o Claude segue: instalar, cifra-video, solo-video
-scripts/          instalador
-motor/            código do vídeo (Remotion) e da análise de áudio (Python)
-```
-
-## Direitos autorais
-
-Este repositório não contém músicas, letras nem gravações. Áudio de terceiros, inclusive do YouTube, sai marcado como "licença não verificada": você é responsável por ter autorização para baixar e publicar, e o uso sem ela pode gerar bloqueio ou reivindicação.
-
-As fontes tipográficas são livres (SIL OFL 1.1 e Apache 2.0; licenças em `motor/public/fonts`). O [Remotion](https://remotion.dev/license) tem licença própria, que pode ser paga para empresas.
+Created by [João Gabriel Lima](https://github.com/jgabriellima).
