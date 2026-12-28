@@ -2,7 +2,7 @@
 
 Plugin do [Claude Code](https://code.claude.com/docs) que cria vídeos verticais (1080×1920) de aula de violão. Você pede em português; o Claude busca o áudio, mede a gravação, monta a cifra ou a tablatura e gera o MP4.
 
-![Cifra, à esquerda, e solo com tablatura, à direita](docs/exemplo.png)
+![Cifra, à esquerda, e solo com tablatura, à direita](docs/exemplo.jpg)
 
 | | O que mostra |
 |---|---|

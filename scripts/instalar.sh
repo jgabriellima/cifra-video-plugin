@@ -45,14 +45,19 @@ cp -R "$PLUGIN/motor/public/fonts" "$WS/public/"
 for f in cifras solos; do for x in "$PLUGIN/motor/$f"/*; do [ -f "$WS/$f/$(basename "$x")" ] || cp "$x" "$WS/$f/"; done; done
 cd "$WS"; export PATH="$WS/.tools/bin:$PATH"
 
+# rede ruim: tenta de novo e continua o arquivo de onde parou
+baixa() { local i; for i in 1 2 3 4 5; do curl -fL --progress-bar --connect-timeout 30 --speed-limit 1000 --speed-time 60 -C - "$1" -o "$2" && return 0; echo "rede falhou, tentativa $i de 5"; sleep $((i * 3)); done; return 1; }
+export UV_HTTP_TIMEOUT=300 npm_config_fetch_retries=5 npm_config_fetch_timeout=600000
+
 ok_node() { command -v node >/dev/null && command -v npm >/dev/null && [ "$(node -p 'process.versions.node.split(".")[0]')" -ge 20 ]; }
 if ! ok_node; then
   passo "Node.js (local, em .tools)"
-  t="$(mktemp -d)"; base=https://nodejs.org/dist/latest-v22.x
-  curl -fsSL "$base/SHASUMS256.txt" -o "$t/sums"
+  t="$WS/.tools/download"; mkdir -p "$t"; base=https://nodejs.org/dist/latest-v22.x
+  curl -fsSL --retry 5 "$base/SHASUMS256.txt" -o "$t/sums"
   n="$(awk -v p="-$NODE_P.tar.gz" 'index($2,p){print $2}' "$t/sums")"; [ -n "$n" ] || morre "não achei o Node para $NODE_P"
-  curl -fL --progress-bar "$base/$n" -o "$t/$n"
-  (cd "$t" && grep " $n\$" sums | if command -v sha256sum >/dev/null; then sha256sum -c -; else shasum -a 256 -c -; fi) || morre "o arquivo do Node veio corrompido"
+  soma() { (cd "$t" && grep " $n\$" sums | if command -v sha256sum >/dev/null; then sha256sum -c -; else shasum -a 256 -c -; fi) >/dev/null 2>&1; }
+  soma || baixa "$base/$n" "$t/$n" || morre "não consegui baixar o Node; rode de novo para continuar"
+  soma || { rm -f "$t/$n"; morre "o arquivo do Node veio corrompido; rode de novo"; }
   rm -rf .tools/node; mkdir -p .tools/node; tar -xzf "$t/$n" -C .tools/node --strip-components 1; rm -rf "$t"
   for b in node npm npx; do ln -sf ../node/bin/$b .tools/bin/$b; done
   ok_node || morre "o Node não funcionou"
@@ -61,7 +66,7 @@ echo "node $(node -v)"
 
 if ! command -v uv >/dev/null; then
   passo "uv (gerencia o Python; local, em .tools)"
-  curl -fsSL https://astral.sh/uv/install.sh | env UV_UNMANAGED_INSTALL="$WS/.tools/bin" sh
+  curl -fsSL --retry 5 https://astral.sh/uv/install.sh | env UV_UNMANAGED_INSTALL="$WS/.tools/bin" sh
 fi
 passo "Python 3.12 e bibliotecas de áudio"
 [ -x .venv/bin/python ] && .venv/bin/python -c 'import sys;sys.exit(sys.version_info[:2]!=(3,12))' 2>/dev/null || uv venv -q --clear --python 3.12 .venv
