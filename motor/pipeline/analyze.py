@@ -76,7 +76,15 @@ def transcribe(audio, model, lang):
     cache = ROOT / "out/.cache" / f"{key}.json"
     if cache.exists():
         return json.loads(cache.read_text())
-    from faster_whisper import WhisperModel
+    from faster_whisper import WhisperModel, download_model
+    try:
+        download_model(model, local_files_only=True)
+    except Exception:  # ainda não está neste computador
+        print(f"baixando o modelo de voz \"{model}\" (small: cerca de 490 MB, só na primeira vez)…", flush=True)
+        try:
+            download_model(model)
+        except Exception as e:
+            raise SystemExit(f"não consegui baixar o modelo de voz: {str(e).splitlines()[0][:200]}\nRode de novo para tentar outra vez.") from None
     # passa o áudio já decodificado: evita incompatibilidade do PyAV
     m = WhisperModel(model, compute_type="int8", cpu_threads=4)
     # com banda tocando, no_speech_prob passa de 0,6 mesmo em letra bem reconhecida: só descarta se o texto também for incerto
