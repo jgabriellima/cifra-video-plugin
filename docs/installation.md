@@ -7,7 +7,7 @@ Guitar Lesson Studio retains the existing `cifra-video@jambu-musica` plugin iden
 - Claude Code, for the plugin workflow; an authenticated Claude Code account is needed.
 - macOS (Apple Silicon or Intel), Linux (x86-64 or ARM64), or Windows via WSL.
 - Internet access, Bash and curl; 4 GB free disk space is checked by the installer.
-- The installer estimates ~480 MB downloads and ~2 GB installed. The first lyrics-based lesson may add ~490 MB for the default voice model. Actual usage depends on existing tools and caches.
+- The installer estimates ~530 MB downloads and ~2 GB installed. The first lyrics-based lesson may add ~490 MB for the default voice model. Actual usage depends on existing tools and caches.
 
 Node.js 20+ is reused when available; otherwise the installer provisions Node.js 22. Python 3.12 is managed with uv. FFmpeg and the Remotion rendering browser are also provisioned as needed. The installer does not run sudo, but on Linux missing browser system libraries may require an administrator.
 

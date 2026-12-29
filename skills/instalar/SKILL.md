@@ -8,7 +8,7 @@ description: Instala, atualiza, testa ou conserta o ambiente dos vídeos de viol
 O projeto fica em uma pasta do usuário (padrão `~/cifra-video`). O que faltar no sistema (Node, Python 3.12, ffmpeg) é baixado para dentro dela, sem administrador.
 
 1. Veja se já está pronto: `bash "${CLAUDE_PLUGIN_ROOT}/scripts/instalar.sh" --onde`. Se imprimir uma pasta e sair com 0, está; pare aqui.
-2. Avise o usuário antes: baixa cerca de 480 MB (menos, se já houver Node e ffmpeg), ocupa cerca de 2 GB e leva vários minutos, conforme a internet. O modelo de voz (cerca de 490 MB) só é baixado no primeiro vídeo com letra. Se ele não disse a pasta, use a padrão.
+2. Avise o usuário antes: baixa cerca de 530 MB (menos, se já houver Node e ffmpeg), ocupa cerca de 2 GB e leva de 2 minutos (internet rápida) a horas (muito lenta). O modelo de voz (cerca de 490 MB) só é baixado no primeiro vídeo com letra. Se ele não disse a pasta, use a padrão.
 3. Rode **em segundo plano**, porque passa do limite de tempo de um comando comum:
    `bash "${CLAUDE_PLUGIN_ROOT}/scripts/instalar.sh"` (ou com a pasta como argumento, entre aspas).
 4. No fim aparece `PRONTO: <pasta>`. O próprio instalador roda os testes e gera `out/exemplo.quadros.png`; abra essa imagem e confirme que mostra palco, braço e acorde.

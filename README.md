@@ -39,7 +39,7 @@ Restart Claude Code, then ask:
 
 > Install cifra-video.
 
-The setup provisions the local engine, runs checks and generates an example preview. The initial installer estimates around 480 MB of downloads and 2 GB on disk; the first lesson with lyrics may download an additional ~490 MB voice model. On Linux, system browser libraries may require administrator installation.
+The setup provisions the local engine, runs checks and generates an example preview. The initial installer estimates around 530 MB of downloads and 2 GB on disk; the first lesson with lyrics may download an additional ~490 MB voice model. On Linux, system browser libraries may require administrator installation.
 
 [Installation details, updates, removal and standalone CLI](docs/installation.md).
 

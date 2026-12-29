@@ -50,8 +50,10 @@ class Contract(unittest.TestCase):
         threading.Thread(target=cls.srv.serve_forever, daemon=True).start()
         cfg = {"api": Api.base}
         # yt-dlp de mentira: lista o canal ou copia o áudio para o destino pedido
-        stub = cls.root / "ytdlp"
-        stub.write_text(f"""#!{sys.executable}
+        # (o sh evita a linha #! com caminho que tem espaço, que o sistema não aceita)
+        stub, code = cls.root / "ytdlp", cls.root / "ytdlp.py"
+        stub.write_text(f'#!/bin/sh\nexec "{sys.executable}" "{code}" "$@"\n', encoding="utf-8")
+        code.write_text(f"""
 import sys, json, shutil
 a = sys.argv
 if "-J" in a: print(json.dumps(dict(channel_id="UC1", channel="Banda", entries=[dict(id="v1", title="Canção (Clipe Oficial)", duration=1), dict(id="v2", title="Outra")])))
